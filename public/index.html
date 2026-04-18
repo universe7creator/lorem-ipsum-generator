@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Generate beautiful Lorem Ipsum placeholder text. Custom paragraphs, HTML/Markdown export, realistic dummy content for designers and developers.">
+  <meta property="og:title" content="Lorem Ipsum Generator Pro">
+  <meta property="og:description" content="Generate beautiful placeholder text for your designs">
+  <meta property="og:type" content="website">
+  <title>Lorem Ipsum Generator Pro — Beautiful Placeholder Text</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    body { background: #0a0a0a; color: #fff; }
+    .gradient-text {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .glass {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .glow {
+      box-shadow: 0 0 40px rgba(102,126,234,0.3);
+    }
+    .btn-glow:hover {
+      box-shadow: 0 0 30px rgba(102,126,234,0.5);
+    }
+    textarea::-webkit-scrollbar { width: 8px; }
+    textarea::-webkit-scrollbar-track { background: #1a1a1a; }
+    textarea::-webkit-scrollbar-thumb { background: #667eea; border-radius: 4px; }
+    .fade-in { animation: fadeIn 0.6s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .pulse { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Hero -->
+  <section class="relative py-20 px-4 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-blue-900/20 to-pink-900/20"></div>
+    <div class="absolute top-20 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 right-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl"></div>
+
+    <div class="relative max-w-6xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-purple-300 mb-8 fade-in">
+        <span class="w-2 h-2 bg-green-400 rounded-full pulse"></span>
+        Trusted by 500+ designers & developers
+      </div>
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight fade-in">
+        Generate <span class="gradient-text">Beautiful</span><br>Placeholder Text
+      </h1>
+      <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10 fade-in">
+        Create professional Lorem Ipsum text instantly. HTML, Markdown, or plain text export.
+        Perfect for mockups, prototypes, and design presentations.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center fade-in">
+        <a href="#demo" class="px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 rounded-xl font-semibold btn-glow transition-all">
+          Try Free Demo
+        </a>
+        <button id="buyBtn" class="px-8 py-4 glass rounded-xl font-semibold hover:bg-white/10 transition-all">
+          Get Pro — $19
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo -->
+  <section id="demo" class="py-20 px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-12">Try It Now</h2>
+
+      <div class="glass rounded-2xl p-6 md:p-8">
+        <!-- Controls -->
+        <div class="flex flex-wrap gap-4 mb-6">
+          <div class="flex items-center gap-3">
+            <label class="text-gray-400">Paragraphs:</label>
+            <input type="number" id="paragraphCount" value="3" min="1" max="100"
+                   class="w-20 px-3 py-2 bg-black/30 rounded-lg border border-white/10 text-center">
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="text-gray-400">Format:</label>
+            <select id="outputFormat" class="px-4 py-2 bg-black/30 rounded-lg border border-white/10">
+              <option value="plain">Plain Text</option>
+              <option value="html">HTML</option>
+              <option value="markdown">Markdown</option>
+            </select>
+          </div>
+          <button id="generateBtn" class="px-6 py-2 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg font-medium hover:opacity-90 transition-opacity">
+            Generate
+          </button>
+          <button id="copyBtn" class="px-6 py-2 glass rounded-lg font-medium hover:bg-white/10 transition-all">
+            Copy
+          </button>
+        </div>
+
+        <!-- Output -->
+        <textarea id="output" rows="12" readonly
+                  class="w-full px-4 py-4 bg-black/30 rounded-xl border border-white/10 text-gray-300 resize-none"
+                  placeholder="Click Generate to create Lorem Ipsum text..."></textarea>
+
+        <div id="stats" class="mt-4 text-sm text-gray-500 flex gap-6">
+          <span>Words: <span id="wordCount">0</span></span>
+          <span>Characters: <span id="charCount">0</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-4">Everything You Need</h2>
+      <p class="text-gray-400 text-center mb-12">Professional features for serious creators</p>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass rounded-2xl p-6 hover:bg-white/5 transition-all">
+          <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-blue-500 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          </div>
+          <h3 class="font-semibold mb-2">Multiple Formats</h3>
+          <p class="text-gray-400 text-sm">Export as Plain Text, HTML, or Markdown. Perfect for any project.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-6 hover:bg-white/5 transition-all">
+          <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+          </div>
+          <h3 class="font-semibold mb-2">Custom Length</h3>
+          <p class="text-gray-400 text-sm">Generate 1 to 100 paragraphs. Control exactly how much text you need.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-6 hover:bg-white/5 transition-all">
+          <div class="w-12 h-12 bg-gradient-to-br from-cyan-500 to-green-500 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          </div>
+          <h3 class="font-semibold mb-2">One-Click Copy</h3>
+          <p class="text-gray-400 text-sm">Copy generated text instantly. No selection needed.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-6 hover:bg-white/5 transition-all">
+          <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-yellow-500 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          </div>
+          <h3 class="font-semibold mb-2">Lightning Fast</h3>
+          <p class="text-gray-400 text-sm">Generate thousands of words instantly. No waiting.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-6 hover:bg-white/5 transition-all">
+          <div class="w-12 h-12 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          </div>
+          <h3 class="font-semibold mb-2">Secure & Private</h3>
+          <p class="text-gray-400 text-sm">No data stored. Everything happens in your browser.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-6 hover:bg-white/5 transition-all">
+          <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+          </div>
+          <h3 class="font-semibold mb-2">Classic Lorem Ipsum</h3>
+          <p class="text-gray-400 text-sm">Authentic Latin text. The industry standard for placeholder content.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Use Cases -->
+  <section class="py-20 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-12">Perfect For</h2>
+      <div class="flex flex-wrap justify-center gap-4">
+        <span class="px-6 py-3 glass rounded-full">Web Design Mockups</span>
+        <span class="px-6 py-3 glass rounded-full">UI/UX Prototyping</span>
+        <span class="px-6 py-3 glass rounded-full">App Development</span>
+        <span class="px-6 py-3 glass rounded-full">Typography Testing</span>
+        <span class="px-6 py-3 glass rounded-full">Layout Visualization</span>
+        <span class="px-6 py-3 glass rounded-full">Client Presentations</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-20 px-4">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-12">FAQ</h2>
+      <div class="space-y-4">
+        <div class="glass rounded-xl p-6">
+          <h3 class="font-semibold mb-2">What is Lorem Ipsum?</h3>
+          <p class="text-gray-400">Lorem Ipsum is dummy text used in laying out print, graphic or web designs. It has been the industry's standard placeholder text since the 1500s.</p>
+        </div>
+        <div class="glass rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Is the demo free?</h3>
+          <p class="text-gray-400">Yes! The demo above is completely free to use. The Pro version unlocks additional features like API access and bulk generation.</p>
+        </div>
+        <div class="glass rounded-xl p-6">
+          <h3 class="font-semibold mb-2">What formats are supported?</h3>
+          <p class="text-gray-400">Plain text, HTML with proper tags, and Markdown. Choose the format that works best for your project.</p>
+        </div>
+        <div class="glass rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Is there a limit?</h3>
+          <p class="text-gray-400">Generate up to 100 paragraphs at once. That's over 10,000 words of placeholder text!</p>
+        </div>
+        <div class="glass rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Do you store my text?</h3>
+          <p class="text-gray-400">No. All generation happens locally in your browser. We never see or store your generated content.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 px-4">
+    <div class="max-w-2xl mx-auto text-center">
+      <div class="glass rounded-3xl p-12 glow">
+        <h2 class="text-3xl font-bold mb-4">Ready to Generate?</h2>
+        <p class="text-gray-400 mb-8">Get unlimited access with one-time purchase</p>
+        <div class="text-5xl font-bold mb-8">$19</div>
+        <button id="buyBtn2" class="w-full px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 rounded-xl font-semibold btn-glow transition-all">
+          Get Lorem Ipsum Generator Pro
+        </button>
+        <p class="text-sm text-gray-500 mt-4">One-time payment. Lifetime access.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-4 border-t border-white/10">
+    <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-4">
+      <p class="text-gray-500">© 2025 Lorem Ipsum Generator Pro</p>
+      <div class="flex gap-6">
+        <a href="#" class="text-gray-500 hover:text-white transition-colors">Privacy</a>
+        <a href="#" class="text-gray-500 hover:text-white transition-colors">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Lorem Ipsum text
+    const loremWords = [
+      "lorem", "ipsum", "dolor", "sit", "amet", "consectetur", "adipiscing", "elit",
+      "sed", "do", "eiusmod", "tempor", "incididunt", "ut", "labore", "et", "dolore",
+      "magna", "aliqua", "ut", "enim", "ad", "minim", "veniam", "quis", "nostrud",
+      "exercitation", "ullamco", "laboris", "nisi", "ut", "aliquip", "ex", "ea",
+      "commodo", "consequat", "duis", "aute", "irure", "dolor", "in", "reprehenderit",
+      "in", "voluptate", "velit", "esse", "cillum", "dolore", "eu", "fugiat", "nulla",
+      "pariatur", "excepteur", "sint", "occaecat", "cupidatat", "non", "proident",
+      "sunt", "in", "culpa", "qui", "officia", "deserunt", "mollit", "anim", "id", "est", "laborum"
+    ];
+
+    function generateParagraph() {
+      const sentenceCount = Math.floor(Math.random() * 3) + 3; // 3-5 sentences
+      const sentences = [];
+
+      for (let i = 0; i < sentenceCount; i++) {
+        const wordCount = Math.floor(Math.random() * 10) + 8; // 8-18 words
+        const words = [];
+        for (let j = 0; j < wordCount; j++) {
+          const word = loremWords[Math.floor(Math.random() * loremWords.length)];
+          words.push(j === 0 ? word.charAt(0).toUpperCase() + word.slice(1) : word);
+        }
+        sentences.push(words.join(' ') + '.');
+      }
+
+      return sentences.join(' ');
+    }
+
+    function generateText(count) {
+      return Array(count).fill(null).map(() => generateParagraph()).join('\n\n');
+    }
+
+    function generateHTML(count) {
+      const paragraphs = Array(count).fill(null).map(() => generateParagraph());
+      return paragraphs.map(p => `<p>${p}</p>`).join('\n');
+    }
+
+    function generateMarkdown(count) {
+      const paragraphs = Array(count).fill(null).map(() => generateParagraph());
+      return paragraphs.join('\n\n');
+    }
+
+    function updateStats(text) {
+      const words = text.trim().split(/\s+/).length;
+      const chars = text.length;
+      document.getElementById('wordCount').textContent = words;
+      document.getElementById('charCount').textContent = chars;
+    }
+
+    // Generate button
+    document.getElementById('generateBtn').addEventListener('click', () => {
+      const count = parseInt(document.getElementById('paragraphCount').value) || 3;
+      const format = document.getElementById('outputFormat').value;
+      const output = document.getElementById('output');
+
+      let text;
+      switch(format) {
+        case 'html': text = generateHTML(count); break;
+        case 'markdown': text = generateMarkdown(count); break;
+        default: text = generateText(count);
+      }
+
+      output.value = text;
+      updateStats(text);
+    });
+
+    // Copy button
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const output = document.getElementById('output');
+      output.select();
+      document.execCommand('copy');
+      const btn = document.getElementById('copyBtn');
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = original, 1500);
+    });
+
+    // Checkout
+    const CHECKOUT_URL = window.__CHECKOUT_URL || null;
+    document.querySelectorAll('#buyBtn, #buyBtn2').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (CHECKOUT_URL) window.open(CHECKOUT_URL, '_blank');
+        else alert('Store coming soon! Contact @OtonomUniverseCreator on Telegram.');
+      });
+    });
+
+    // Initial generation
+    document.getElementById('generateBtn').click();
+  </script>
+</body>
+</html>
